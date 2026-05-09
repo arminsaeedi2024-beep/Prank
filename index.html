@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Breach</title>
+
+<style>
+  body {
+    background: black;
+    color: #00ff00;
+    font-family: monospace;
+    text-align: center;
+    padding-top: 60px;
+  }
+
+  .title {
+    font-size: 28px;
+    color: red;
+    animation: blink 0.8s infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  #text {
+    margin-top: 20px;
+    white-space: pre-line;
+    font-size: 16px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="title">⚠ SYSTEM BREACH DETECTED 
+</div>
+  <div class="title">
+    Losing Your Data ⚠
+</div>
+<div id="text"></div>
+
+<script>
+const lines = [
+"Initializing system...",
+"Connecting to main server...",
+"Bypassing security layer...",
+"Accessing private data...",
+"Uploading files...",
+"System overload detected..."
+];
+
+let i = 0;
+let text = document.getElementById("text");
+
+function typeLine(line, callback) {
+  let j = 0;
+  let interval = setInterval(() => {
+    text.innerHTML += line[j];
+    j++;
+    if (j >= line.length) {
+      clearInterval(interval);
+      text.innerHTML += "\n";
+      callback();
+    }
+  }, 40);
+}
+
+function next() {
+  if (i < lines.length) {
+    typeLine(lines[i], () => {
+      i++;
+      next();
+    });
+  } else {
+    setTimeout(() => {
+      text.innerHTML += "\n████ SYSTEM FAILURE ████\n";
+      setTimeout(() => {
+        text.innerHTML += "\n😄 Just a prank bro!\nRelax 😂";
+      }, 1500);
+    }, 1000);
+  }
+}
+
+next();
+</script>
+
+</body>
+</html>
